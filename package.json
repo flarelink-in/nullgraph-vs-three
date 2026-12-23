@@ -1,0 +1,30 @@
+{
+  "name": "nullgraph-vs-three",
+  "private": true,
+  "version": "1.0.0",
+  "description": "One scene, three renderers: NullGraph, Three.js WebGPU and Three.js WebGL draw the same picture from the same shaders.",
+  "homepage": "https://flarelink.in",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --target esnext",
+    "test": "node --test \"test/unit/**/*.test.ts\"",
+    "measure": "npm run build && node tools/measure.mjs"
+  },
+  "dependencies": {
+    "gl-matrix": "3.4.4",
+    "null-graph": "1.3.7",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "^0.187.0",
+    "@webgpu/types": "0.1.74",
+    "typescript": "5.9.3",
+    "vite": "8.3.4"
+  }
+}

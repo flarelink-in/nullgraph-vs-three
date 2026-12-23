@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>One scene, three renderers</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main id="duel-card">
+    <div id="duel-stage">
+      <div id="duel-viewport-wrap" tabindex="0" role="region" aria-label="Live 3D scene. Drag or use the arrow keys to look around, plus and minus to zoom, R to reset the view.">
+        <div id="duel-canvas-host"></div>
+      </div>
+      <div class="head">
+        <label for="duel-slider"><strong id="duel-count-value">60,000</strong> moving pieces</label>
+        <button type="button" id="duel-reset-cam">Reset view</button>
+        <button type="button" id="duel-pause" aria-label="Pause animation"><span class="when-running">Pause</span><span class="when-paused">Play</span></button>
+      </div>
+      <div class="panel">
+        <div class="engines" role="group" aria-label="Renderer">
+          <button type="button" data-duel-engine="nullgraph" aria-pressed="true">
+            <span class="duel-name">NullGraph</span> <span class="duel-fps">Run</span> <span class="duel-ms"></span>
+            <canvas class="duel-trace" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" data-duel-engine="three-webgpu" aria-pressed="false">
+            <span class="duel-name">Three.js WebGPU</span> <span class="duel-fps">Run</span> <span class="duel-ms"></span>
+            <canvas class="duel-trace" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" data-duel-engine="three-webgl" aria-pressed="false">
+            <span class="duel-name">Three.js WebGL</span> <span class="duel-fps">Run</span> <span class="duel-ms"></span>
+            <canvas class="duel-trace" aria-hidden="true"></canvas>
+          </button>
+        </div>
+        <span class="rail"><input type="range" id="duel-slider" min="5000" max="150000" step="1000" value="60000"></span>
+      </div>
+      <p id="duel-status" role="status"></p>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

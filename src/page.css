@@ -1,0 +1,155 @@
+:root {
+    --ink: light-dark(#0b0b0c, #f4f3ef);
+    --paper: light-dark(#e9e5dc, #08090c);
+    font: 15px/1.4 system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+}
+
+#duel-stage {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+#duel-viewport-wrap,
+#duel-canvas-host,
+#duel-canvas-host canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#duel-viewport-wrap {
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+/* The picture of the renderer before, on top while it comes apart */
+.duel-veil {
+    pointer-events: none;
+}
+
+.duel-veil[hidden] {
+    display: none;
+}
+
+.head {
+    position: absolute;
+    inset: 20px 24px auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* On paper of their own, or they would be lost before the scene */
+.head label,
+.head button,
+.panel {
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    border-radius: 14px;
+}
+
+.head label {
+    margin-right: auto;
+    padding: 2px 14px 6px;
+}
+
+.head strong {
+    font-size: 28px;
+}
+
+.head button {
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+#duel-pause.is-paused .when-running,
+#duel-pause:not(.is-paused) .when-paused {
+    display: none;
+}
+
+.panel {
+    position: absolute;
+    inset: auto 24px 20px;
+    padding: 8px 8px 12px;
+}
+
+.engines {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.engines button {
+    display: grid;
+    padding: 8px 12px;
+    text-align: left;
+    border-radius: 10px;
+}
+
+.engines button[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.duel-fps {
+    font-size: clamp(22px, 4vw, 44px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.duel-fps small {
+    font-size: 0.4em;
+}
+
+.duel-ms {
+    min-height: 1.4em;
+    font-variant-numeric: tabular-nums;
+}
+
+.duel-trace {
+    width: 100%;
+    height: 28px;
+}
+
+.rail {
+    display: block;
+    padding: 4px 12px 0;
+}
+
+#duel-slider {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--ink);
+}
+
+#duel-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
